@@ -121,3 +121,15 @@ html.no-preloader .site-loader {
     transition: none;
   }
 }
+
+/* hidden offer page (/offer/identity): Cyrillic-capable fonts */
+.offer {
+  --font-mono: var(--font-offer-mono), ui-monospace, monospace;
+  font-family: var(--font-offer), Arial, Helvetica, sans-serif;
+}
+.dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 244, 240, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 244, 240, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
