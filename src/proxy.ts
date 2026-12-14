@@ -61,19 +61,17 @@ export function proxy(request: NextRequest) {
     );
   }
 
-  // Hidden client offer pages: no locale prefix, never indexed.
-  if (pathname === "/offer" || pathname.startsWith("/offer/")) {
-    const response = withSecurityHeaders(NextResponse.next());
-    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
-    return response;
-  }
-
   const pathnameHasLocale = locales.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`)
   );
 
   if (pathnameHasLocale) {
-    return withSecurityHeaders(NextResponse.next());
+    const response = withSecurityHeaders(NextResponse.next());
+    // Hidden client offer pages (/{locale}/offer/...): never indexed.
+    if (/^\/[a-z]{2}\/offer(\/|$)/.test(pathname)) {
+      response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    }
+    return response;
   }
 
   const locale = getPreferredLocale(request);
