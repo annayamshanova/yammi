@@ -2,9 +2,12 @@ import type { Locale } from "@/i18n/config";
 
 export type ProjectSlug = "yastoboyou" | "buddy" | "autocore" | "shelfy";
 
+// Published projects, in display order. A project missing from this list is
+// hidden everywhere (works list, prev/next, sitemap) and its page returns 404;
+// its data below is kept so it can be brought back by re-adding the slug.
+// Hidden: "buddy" (after "yastoboyou").
 export const projectSlugs: ProjectSlug[] = [
   "yastoboyou",
-  "buddy",
   "autocore",
   "shelfy",
 ];
