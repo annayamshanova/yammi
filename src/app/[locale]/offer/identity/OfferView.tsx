@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { locales, localeLabels, type Locale } from "@/i18n/config";
 import {
   baseIds,
-  contactEmail,
   copy,
   coreIds,
   exclusive,
@@ -15,6 +14,7 @@ import {
   fromPriceIds,
   prices,
   requiredIds,
+  telegramUser,
 } from "./content";
 
 type Item = {
@@ -75,7 +75,9 @@ export function OfferView({ locale }: { locale: Locale }) {
   const priceLabel = (n: number, from: boolean) => (from ? `${ui.calc.from} ${fmt(n)}` : fmt(n));
   const websiteOn = selected.has("website");
 
-  const mailto = (() => {
+  // Opens a Telegram chat with Ania with the selection prefilled.
+  const telegramChat = `https://t.me/${telegramUser}`;
+  const telegramLink = (() => {
     const lines = [
       ui.mail.hello,
       "",
@@ -84,9 +86,7 @@ export function OfferView({ locale }: { locale: Locale }) {
       "",
       `${ui.mail.total}: ${priceLabel(total, hasFrom)}`,
     ];
-    return `mailto:${contactEmail}?subject=${encodeURIComponent(
-      ui.mail.subject
-    )}&body=${encodeURIComponent(lines.join("\n"))}`;
+    return `${telegramChat}?text=${encodeURIComponent(lines.join("\n"))}`;
   })();
 
   // Mobile: sticky total bar while the calculator is on screen but its
@@ -304,7 +304,9 @@ export function OfferView({ locale }: { locale: Locale }) {
                   </div>
                 </dl>
                 <a
-                  href={mailto}
+                  href={telegramLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-8 flex items-center justify-between bg-ink px-5 py-4 text-paper transition-colors hover:bg-accent"
                 >
                   <span>{ui.calc.send}</span>
@@ -353,8 +355,13 @@ export function OfferView({ locale }: { locale: Locale }) {
             <Link href={`/${locale}`} className="text-paper hover:text-accent">
               [ yammi.me ]
             </Link>
-            <a href={mailto} className="break-all text-paper/60 transition-colors hover:text-accent">
-              {contactEmail} →
+            <a
+              href={telegramChat}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-paper/60 transition-colors hover:text-accent"
+            >
+              Telegram · @{telegramUser} →
             </a>
           </div>
         </div>

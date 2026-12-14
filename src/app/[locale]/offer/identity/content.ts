@@ -3,7 +3,7 @@
 
 import type { Locale } from "@/i18n/config";
 
-export const contactEmail = "anna.yamshanova@outlook.de";
+export const telegramUser = "yammi_me";
 
 /* ——— prices (EUR) ——— */
 
@@ -88,7 +88,7 @@ export type Copy = {
     };
     terms: { label: string; title: string; cols: [string, string[]][] };
     steps: { label: string; title: string; items: string[] };
-    mail: { subject: string; hello: string; intro: string; total: string };
+    mail: { hello: string; intro: string; total: string };
   };
   core: Record<Exclude<CoreId, "social" | "presentation">, Text>;
   common: Record<"website" | "posts" | "motion" | "brandbook", Text>;
@@ -151,7 +151,7 @@ const ru_uk: Copy = {
       payTag: "оплата",
       pay1: "50% до старту робіт",
       pay2: "50% перед передачею вихідників",
-      send: "Надіслати вибір",
+      send: "Надіслати в Telegram",
       reset: "Повернути базовий склад",
       toPay: "До оплати →",
     },
@@ -174,7 +174,6 @@ const ru_uk: Copy = {
       ],
     },
     mail: {
-      subject: "Айдентика: заявка",
       hello: "Привіт, Аню!",
       intro: "Хочу обговорити такий склад робіт:",
       total: "Разом",
@@ -261,7 +260,7 @@ const en: Copy = {
       payTag: "payment",
       pay1: "50% before work starts",
       pay2: "50% before source files handover",
-      send: "Send my selection",
+      send: "Send via Telegram",
       reset: "Reset to base package",
       toPay: "Summary →",
     },
@@ -284,7 +283,6 @@ const en: Copy = {
       ],
     },
     mail: {
-      subject: "Brand identity: request",
       hello: "Hi Ania,",
       intro: "I'd like to discuss this package:",
       total: "Total",
@@ -371,7 +369,7 @@ const de: Copy = {
       payTag: "zahlung",
       pay1: "50 % vor Projektstart",
       pay2: "50 % vor Übergabe der Quelldateien",
-      send: "Auswahl senden",
+      send: "Per Telegram senden",
       reset: "Basispaket wiederherstellen",
       toPay: "Übersicht →",
     },
@@ -394,7 +392,6 @@ const de: Copy = {
       ],
     },
     mail: {
-      subject: "Markenidentität: Anfrage",
       hello: "Hallo Ania,",
       intro: "Ich möchte folgendes Paket besprechen:",
       total: "Gesamt",
