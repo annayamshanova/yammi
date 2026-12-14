@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "yammi-loaded";
 
@@ -8,12 +8,7 @@ export function SiteLoader() {
   const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
   const [done, setDone] = useState(false);
-  const ranOnce = useRef(false);
-
   useEffect(() => {
-    if (ranOnce.current) return;
-    ranOnce.current = true;
-
     let raf = 0;
 
     const finish = () => {
